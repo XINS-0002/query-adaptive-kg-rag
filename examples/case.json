@@ -1,0 +1,87 @@
+{
+  "description": "Fictional aviation examples for an inspectable query pipeline. Not research data.",
+  "question": "What contributed to the wrong turn, and how did the crew respond?",
+  "schema": {
+    "entity_types": [
+      "Condition",
+      "Event",
+      "Action"
+    ],
+    "relation_types": [
+      "CONTRIBUTED_TO",
+      "FOLLOWED_BY"
+    ]
+  },
+  "documents": [
+    {
+      "incident_id": "DEMO-001",
+      "text": "An ambiguous taxi route instruction contributed to a wrong turn. The crew stopped and requested clarification."
+    },
+    {
+      "incident_id": "DEMO-002",
+      "text": "A maintenance check identified an incomplete isolation verification record before work started."
+    },
+    {
+      "incident_id": "DEMO-003",
+      "text": "An arrival management exercise evaluated workload and trust in an AI decision aid."
+    }
+  ],
+  "triples": [
+    {
+      "incident_id": "DEMO-001",
+      "triple_id": "T001",
+      "source": "Ambiguous taxi route instruction",
+      "source_id": "E-condition-01",
+      "source_class": "Condition",
+      "rel_type": "CONTRIBUTED_TO",
+      "relation_text": "contributed to",
+      "target": "Wrong turn",
+      "target_id": "E-event-01",
+      "target_class": "Event",
+      "temporal_phase": "Taxi",
+      "provenance_chapter": "synthetic-note-01, sentence 1",
+      "confidence_score": 1.0
+    },
+    {
+      "incident_id": "DEMO-001",
+      "triple_id": "T002",
+      "source": "Wrong turn",
+      "source_id": "E-event-01",
+      "source_class": "Event",
+      "rel_type": "FOLLOWED_BY",
+      "relation_text": "was followed by",
+      "target": "Crew stopped and requested clarification",
+      "target_id": "E-action-01",
+      "target_class": "Action",
+      "temporal_phase": "Taxi",
+      "provenance_chapter": "synthetic-note-01, sentence 2",
+      "confidence_score": 1.0
+    }
+  ],
+  "offline_fixture": {
+    "description": "Hand-authored unit vectors and answer text. Not recorded API responses or model-quality evidence.",
+    "document_vectors": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "query_vector": [
+      1,
+      0,
+      0
+    ],
+    "answer": "An ambiguous taxi route instruction contributed to the wrong turn [E1]. The crew then stopped and requested clarification [E2]."
+  }
+}

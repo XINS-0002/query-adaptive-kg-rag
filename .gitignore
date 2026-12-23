@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+outputs/
+*.log
+*.egg-info/
+build/
+dist/
+private/
+*.pkl
+*.pickle
+*.npy
+*.npz

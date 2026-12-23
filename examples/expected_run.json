@@ -1,0 +1,160 @@
+{
+  "mode": "offline",
+  "graph_backend": "fixture",
+  "model_execution": "hand-authored test fixture",
+  "query": "What contributed to the wrong turn, and how did the crew respond?",
+  "schema_validation": "passed",
+  "input_documents": [
+    {
+      "incident_id": "DEMO-001",
+      "text": "An ambiguous taxi route instruction contributed to a wrong turn. The crew stopped and requested clarification."
+    },
+    {
+      "incident_id": "DEMO-002",
+      "text": "A maintenance check identified an incomplete isolation verification record before work started."
+    },
+    {
+      "incident_id": "DEMO-003",
+      "text": "An arrival management exercise evaluated workload and trust in an AI decision aid."
+    }
+  ],
+  "input_triples": [
+    {
+      "incident_id": "DEMO-001",
+      "triple_id": "T001",
+      "source": "Ambiguous taxi route instruction",
+      "source_id": "E-condition-01",
+      "source_class": "Condition",
+      "rel_type": "CONTRIBUTED_TO",
+      "relation_text": "contributed to",
+      "target": "Wrong turn",
+      "target_id": "E-event-01",
+      "target_class": "Event",
+      "temporal_phase": "Taxi",
+      "provenance_chapter": "synthetic-note-01, sentence 1",
+      "confidence_score": 1.0
+    },
+    {
+      "incident_id": "DEMO-001",
+      "triple_id": "T002",
+      "source": "Wrong turn",
+      "source_id": "E-event-01",
+      "source_class": "Event",
+      "rel_type": "FOLLOWED_BY",
+      "relation_text": "was followed by",
+      "target": "Crew stopped and requested clarification",
+      "target_id": "E-action-01",
+      "target_class": "Action",
+      "temporal_phase": "Taxi",
+      "provenance_chapter": "synthetic-note-01, sentence 2",
+      "confidence_score": 1.0
+    }
+  ],
+  "ranked_incidents": [
+    {
+      "_score": 0.03278688524590164,
+      "incident_id": "DEMO-001",
+      "text": "An ambiguous taxi route instruction contributed to a wrong turn. The crew stopped and requested clarification."
+    }
+  ],
+  "retrieved_edges": [
+    {
+      "incident_id": "DEMO-001",
+      "triple_id": "T001",
+      "source": "Ambiguous taxi route instruction",
+      "source_id": "E-condition-01",
+      "source_class": "Condition",
+      "rel_type": "CONTRIBUTED_TO",
+      "relation_text": "contributed to",
+      "target": "Wrong turn",
+      "target_id": "E-event-01",
+      "target_class": "Event",
+      "temporal_phase": "Taxi",
+      "provenance_chapter": "synthetic-note-01, sentence 1",
+      "confidence_score": 1.0
+    },
+    {
+      "incident_id": "DEMO-001",
+      "triple_id": "T002",
+      "source": "Wrong turn",
+      "source_id": "E-event-01",
+      "source_class": "Event",
+      "rel_type": "FOLLOWED_BY",
+      "relation_text": "was followed by",
+      "target": "Crew stopped and requested clarification",
+      "target_id": "E-action-01",
+      "target_class": "Action",
+      "temporal_phase": "Taxi",
+      "provenance_chapter": "synthetic-note-01, sentence 2",
+      "confidence_score": 1.0
+    }
+  ],
+  "evidence_lines": [
+    "[E1] [UID:DEMO-001#T001] (incident_id=DEMO-001) Ambiguous taxi route instruction -> contributed to -> Wrong turn [Phase: Taxi] (Src: synthetic-note-01, sentence 1) (TID: T001)",
+    "[E2] [UID:DEMO-001#T002] (incident_id=DEMO-001) Wrong turn -> was followed by -> Crew stopped and requested clarification [Phase: Taxi] (Src: synthetic-note-01, sentence 2) (TID: T002)"
+  ],
+  "evidence_map": {
+    "E1": {
+      "uid": "DEMO-001#T001",
+      "incident_id": "DEMO-001",
+      "triple_id": "T001",
+      "source": "Ambiguous taxi route instruction",
+      "source_id": "E-condition-01",
+      "source_class": "Condition",
+      "rel_type": "CONTRIBUTED_TO",
+      "relation_text": "contributed to",
+      "final_label": null,
+      "target": "Wrong turn",
+      "target_id": "E-event-01",
+      "target_class": "Event",
+      "temporal_phase": "Taxi",
+      "temporal_timestamp": null,
+      "provenance_chapter": "synthetic-note-01, sentence 1",
+      "provenance_category": null,
+      "provenance_confidence": null,
+      "confidence_score": 1.0,
+      "status": null,
+      "inferred": null,
+      "causality_role": null,
+      "causal_category": null,
+      "quantitative": null
+    },
+    "E2": {
+      "uid": "DEMO-001#T002",
+      "incident_id": "DEMO-001",
+      "triple_id": "T002",
+      "source": "Wrong turn",
+      "source_id": "E-event-01",
+      "source_class": "Event",
+      "rel_type": "FOLLOWED_BY",
+      "relation_text": "was followed by",
+      "final_label": null,
+      "target": "Crew stopped and requested clarification",
+      "target_id": "E-action-01",
+      "target_class": "Action",
+      "temporal_phase": "Taxi",
+      "temporal_timestamp": null,
+      "provenance_chapter": "synthetic-note-01, sentence 2",
+      "provenance_category": null,
+      "provenance_confidence": null,
+      "confidence_score": 1.0,
+      "status": null,
+      "inferred": null,
+      "causality_role": null,
+      "causal_category": null,
+      "quantitative": null
+    }
+  },
+  "raw_answer": "An ambiguous taxi route instruction contributed to the wrong turn [E1]. The crew then stopped and requested clarification [E2].",
+  "answer": "An ambiguous taxi route instruction contributed to the wrong turn [E1] [UID:DEMO-001#T001]. The crew then stopped and requested clarification [E2] [UID:DEMO-001#T002].",
+  "checks": {
+    "cited_keys": [
+      "E1",
+      "E2"
+    ],
+    "unknown_keys": [],
+    "all_citations_resolve": true,
+    "all_evidence_has_source": true,
+    "interpretation": "Structural traceability checks only; not answer faithfulness or paper benchmark metrics."
+  }
+}
